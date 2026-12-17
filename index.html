@@ -39,8 +39,8 @@ a{color:inherit}
 #app::-webkit-scrollbar{display:none}
 .locked #app{overflow:hidden}
 
-.lbl{font:500 11px/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase}
-html[lang=hi] .lbl{font-family:var(--deva);font-weight:400;letter-spacing:.02em;font-size:12.5px;text-transform:none}
+.lbl{font:500 12.5px/1.5 var(--sans);letter-spacing:.17em;text-transform:uppercase}
+html[lang=hi] .lbl{font-family:var(--deva);font-weight:400;letter-spacing:.02em;font-size:13.5px;text-transform:none}
 
 /* ---------- language + card counter ---------- */
 #lang{position:absolute;z-index:40;top:max(18px, env(safe-area-inset-top));left:20px;display:flex;gap:10px;align-items:center;color:var(--light);transition:color .6s,opacity .6s}
@@ -94,13 +94,10 @@ html[lang=hi] #names h1{font-family:var(--deva);font-weight:400;font-size:14cqw;
   opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1.2s var(--ease)}
 .tag::before{content:"";position:absolute;inset:6px;border:1px solid rgba(203,184,157,.32);pointer-events:none}
 #names.in ~ .tag{opacity:1;transform:none;transition-delay:.9s}
-.kick{position:relative;height:17px;color:var(--stone);overflow:hidden}
-.kick span{position:absolute;left:0;right:0;top:0;transition:opacity .6s,transform .6s var(--ease)}
-.kick span.out{opacity:0;transform:translateY(-10px)}
-.kick span.wait{opacity:0;transform:translateY(10px);transition:none}
-.full{margin:6px 0 0;font:400 22px/1.2 var(--serif);letter-spacing:-.005em}
-.full i{font-weight:300;color:var(--stone);padding:0 .12em}
-html[lang=hi] .full{font:400 18px/1.55 var(--deva)}
+.kick{position:relative;height:19px;color:var(--stone);overflow:hidden}
+.kick span{display:block;transition:opacity .5s ease,transform .5s var(--ease)}
+.kick span.out{opacity:0;transform:translateY(-8px)}
+.kick span.wait{opacity:0;transform:translateY(8px);transition:none}
 .trow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin:12px 0 10px;padding:10px 0;border-top:1px solid rgba(203,184,157,.28);border-bottom:1px solid rgba(203,184,157,.28)}
 .trow .d{font:300 44px/.9 var(--serif);letter-spacing:-.02em}
 .trow .m{font:400 15px/1.25 var(--serif)}
@@ -147,7 +144,7 @@ dd.big{font-size:23px}
 dd small{display:block;font:italic 300 14px/1.4 var(--serif);color:var(--smoke)}
 html[lang=hi] dd{font:400 15px/1.5 var(--deva)}
 html[lang=hi] dd.big{font-size:17px}
-html[lang=hi] dd small{font:400 12.5px/1.6 var(--deva)}
+html[lang=hi] dd small{font:400 13.5px/1.6 var(--deva)}
 .note{margin:10px 0 0;font:italic 300 16px/1.45 var(--serif);color:#4a3d44}
 html[lang=hi] .note{font:400 13.5px/1.75 var(--deva)}
 .go{margin-top:auto;align-self:flex-start;display:inline-flex;gap:10px;align-items:center;text-decoration:none;padding:12px 0 2px;border-bottom:1px solid var(--ink)}
@@ -175,7 +172,7 @@ html[lang=hi] .fam .nm{font:400 18px/1.45 var(--deva)}
 html[lang=hi] .fam p{font:400 13.5px/1.7 var(--deva)}
 html[lang=hi] .glance button{grid-template-columns:3.6em 7.6em 1fr}
 .fam .home{margin-top:5px;font:italic 300 15px/1.4 var(--serif);color:var(--smoke)}
-html[lang=hi] .fam .home{font:400 12.5px/1.7 var(--deva);color:var(--smoke)}
+html[lang=hi] .fam .home{font:400 13.5px/1.7 var(--deva);color:var(--smoke)}
 .amp2{display:flex;align-items:center;gap:12px;margin:12px 0;color:var(--vein);font:italic 300 26px/1 var(--serif)}
 .amp2::before,.amp2::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
 .rows{display:grid;gap:12px}
@@ -207,7 +204,7 @@ html[lang=hi] .strip figcaption b{font:400 14px/1.4 var(--deva)}
 
 /* travel */
 .how p{margin:0 0 9px;font:400 15px/1.42 var(--serif)}
-html[lang=hi] .how p{font:400 12.5px/1.7 var(--deva)}
+html[lang=hi] .how p{font:400 13.5px/1.7 var(--deva)}
 .how .lbl{display:block;color:var(--smoke);margin-bottom:1px}
 .ppl{margin-top:auto;display:grid;gap:0;padding-top:4px}
 .ppl div{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid rgba(163,149,129,.45);padding:9px 0}
@@ -285,7 +282,6 @@ noscript{position:fixed;inset:0;z-index:99;overflow:auto;background:var(--bone);
       </div>
       <div class="tag" aria-live="polite">
         <p class="lbl kick" id="kick"></p>
-        <p class="full" id="full"></p>
         <div class="trow"><span class="d" data-t="dates"></span><span class="m" id="month"></span><span class="p" id="where"></span></div>
         <p class="inv" data-t="line"></p>
       </div>
@@ -380,7 +376,7 @@ noscript{position:fixed;inset:0;z-index:99;overflow:auto;background:var(--bone);
 <noscript>
   <h1>Meher &amp; Vihaan</h1>
   <p>Alibaug · 8–9 January 2028<br>Villa Sagarika, Awas, Alibaug</p>
-  <p>Mehendi · Friday 8 January · 1.00 pm<br>Sangeet · Friday 8 January · 8.00 pm<br>The Wedding · Saturday 9 January · muhurat 10.42 am<br>Reception · Saturday 9 January · 7.30 pm</p>
+  <p>Mehendi · Saturday 8 January · 1.00 pm<br>Sangeet · Saturday 8 January · 8.00 pm<br>The Wedding · Sunday 9 January · muhurat 10.42 am<br>Reception · Sunday 9 January · 7.30 pm</p>
   <p>With love, the Sethna and Malhotra families</p>
 </noscript>
 
@@ -405,8 +401,7 @@ const DATA = {
   ],
   en: {
     n1: "Meher", n2: "Vihaan",
-    full: "Meher Sethna <i>&amp;</i> Vihaan Malhotra",
-    kick: ["The wedding of", "Reserved for {guest}", "Two days by the sea"],
+    kick: ["The wedding weekend", "Reserved for {guest}", "Two days by the sea"],
     dates: "8—9", month: "January<br>2028", where: "Villa Sagarika<br>Alibaug",
     place: "ALIBAUG · JANUARY 2028",
     reservedFor: "Reserved for", you: "you",
@@ -418,7 +413,6 @@ const DATA = {
   },
   hi: {
     n1: "मेहर", n2: "विहान",
-    full: "मेहर सेठना <i>&amp;</i> विहान मल्होत्रा",
     kick: ["शुभ विवाह", "आरक्षित · {guest}", "समुद्र किनारे दो दिन"],
     dates: "8–9", month: "जनवरी<br>2028", where: "विला सागरिका<br>अलीबाग",
     place: "अलीबाग · जनवरी 2028",
@@ -442,18 +436,18 @@ const DATA = {
       hi: { label: "परिवार", title: "दो परिवार, एक आँगन",
             bride: { who: "कन्या", nm: "चि. मेहर सेठना", rel: ["श्रीमती फ़्रेनी एवं श्री साइरस सेठना की सुपुत्री", "श्रीमती दीना एवं स्व. श्री रुस्तम सेठना की पौत्री"], home: "मूल निवास · नवसारी, गुजरात" },
             groom: { who: "वर", nm: "चि. विहान मल्होत्रा", rel: ["श्रीमती कविता एवं श्री राजीव मल्होत्रा के सुपुत्र", "श्रीमती शांति एवं श्री ओम प्रकाश मल्होत्रा के पौत्र"], home: "मूल निवास · अमृतसर, पंजाब" } } },
-    { kind: "event", img: "images/mehendi.jpg", day: { en: ["Fri", "8"], hi: ["शुक्र", "8"] },
-      en: { d: "08", wd: "Friday", my: "January 2028", title: "Mehendi", time: "1.00 pm", venue: "The Garden Courtyard", note: "Long lunch, longer conversations." },
-      hi: { d: "08", wd: "शुक्रवार", my: "जनवरी 2028", title: "मेहंदी", time: "दोपहर 1:00 बजे", venue: "गार्डन कोर्टयार्ड", note: "लंबा लंच, और उससे भी लंबी बातें।" } },
-    { kind: "event", img: "images/sangeet.jpg", day: { en: ["Fri", "8"], hi: ["शुक्र", "8"] },
-      en: { d: "08", wd: "Friday", my: "January 2028", title: "Sangeet", time: "8.00 pm", venue: "The Terrace", note: "Black tie, Indian or Western." },
-      hi: { d: "08", wd: "शुक्रवार", my: "जनवरी 2028", title: "संगीत", time: "रात 8:00 बजे", venue: "द टैरेस", note: "पहनावा: ब्लैक टाई, भारतीय या पाश्चात्य।" } },
-    { kind: "event", img: "images/wedding.jpg", day: { en: ["Sat", "9"], hi: ["शनि", "9"] },
-      en: { d: "09", wd: "Saturday", my: "January 2028", title: "The Wedding", time: "Muhurat 10.42 am", venue: "The Sea Lawn", note: "Please be seated by a quarter past ten." },
-      hi: { d: "09", wd: "शनिवार", my: "जनवरी 2028", title: "विवाह", time: "मुहूर्त सुबह 10:42", venue: "सी लॉन", note: "कृपया सवा दस बजे तक अपना स्थान ग्रहण करें।" } },
-    { kind: "event", img: "images/reception.jpg", day: { en: ["Sat", "9"], hi: ["शनि", "9"] },
-      en: { d: "09", wd: "Saturday", my: "January 2028", title: "Reception", time: "7.30 pm", venue: "The Pavilion", note: "Dinner under the sky, dancing after." },
-      hi: { d: "09", wd: "शनिवार", my: "जनवरी 2028", title: "रिसेप्शन", time: "शाम 7:30 बजे", venue: "द पवेलियन", note: "खुले आसमान के नीचे रात्रिभोज, फिर नृत्य।" } },
+    { kind: "event", img: "images/mehendi.jpg", day: { en: ["Sat", "8"], hi: ["शनि", "8"] },
+      en: { d: "08", wd: "Saturday", my: "January 2028", title: "Mehendi", time: "1.00 pm", venue: "The Garden Courtyard", note: "Long lunch, longer conversations." },
+      hi: { d: "08", wd: "शनिवार", my: "जनवरी 2028", title: "मेहंदी", time: "दोपहर 1:00 बजे", venue: "गार्डन कोर्टयार्ड", note: "लंबा लंच, और उससे भी लंबी बातें।" } },
+    { kind: "event", img: "images/sangeet.jpg", day: { en: ["Sat", "8"], hi: ["शनि", "8"] },
+      en: { d: "08", wd: "Saturday", my: "January 2028", title: "Sangeet", time: "8.00 pm", venue: "The Terrace", note: "Black tie, Indian or Western." },
+      hi: { d: "08", wd: "शनिवार", my: "जनवरी 2028", title: "संगीत", time: "रात 8:00 बजे", venue: "द टैरेस", note: "पहनावा: ब्लैक टाई, भारतीय या पाश्चात्य।" } },
+    { kind: "event", img: "images/wedding.jpg", day: { en: ["Sun", "9"], hi: ["रवि", "9"] },
+      en: { d: "09", wd: "Sunday", my: "January 2028", title: "The Wedding", time: "Muhurat 10.42 am", venue: "The Sea Lawn", note: "Please be seated by a quarter past ten." },
+      hi: { d: "09", wd: "रविवार", my: "जनवरी 2028", title: "विवाह", time: "मुहूर्त सुबह 10:42", venue: "सी लॉन", note: "कृपया सवा दस बजे तक अपना स्थान ग्रहण करें।" } },
+    { kind: "event", img: "images/reception.jpg", day: { en: ["Sun", "9"], hi: ["रवि", "9"] },
+      en: { d: "09", wd: "Sunday", my: "January 2028", title: "Reception", time: "7.30 pm", venue: "The Pavilion", note: "Dinner under the sky, dancing after." },
+      hi: { d: "09", wd: "रविवार", my: "जनवरी 2028", title: "रिसेप्शन", time: "शाम 7:30 बजे", venue: "द पवेलियन", note: "खुले आसमान के नीचे रात्रिभोज, फिर नृत्य।" } },
     { kind: "gallery",
       en: { label: "Our story", title: "Before the wedding" },
       hi: { label: "हमारी कहानी", title: "शादी से पहले" } },
@@ -622,26 +616,26 @@ $("#lbClose").addEventListener("click", () => lb.classList.remove("on"));
 addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
 
 /* ---------- text ---------- */
-let kickTimer = 0, kickI = 0;
+let kickSwap, kickTimer = 0, kickI = 0;
 function kickLines() { return DATA[lang].kick.map(k => k.replace("{guest}", guest ? esc(guest) : DATA[lang].you)).filter(k => guest || !/Reserved|आरक्षित/.test(k)); }
 function runKick() {
-  clearInterval(kickTimer);
+  clearInterval(kickTimer); clearTimeout(kickSwap);
   const el = $("#kick"), L = kickLines(); kickI = 0;
   el.innerHTML = `<span>${L[0]}</span>`;
-  if (REDUCED || Q.has("og")) return;
+  if (REDUCED || Q.has("og") || L.length < 2) return;
+  const sp = el.firstElementChild;
   kickTimer = setInterval(() => {
+    if (frame.classList.contains("locked")) return;     // still behind the stone: nothing to rotate yet
     kickI = (kickI + 1) % L.length;
-    const old = el.firstElementChild, nu = document.createElement("span");
-    nu.className = "wait"; nu.innerHTML = L[kickI]; el.appendChild(nu);
-    old.classList.add("out"); nu.offsetWidth; nu.classList.remove("wait");
-    setTimeout(() => old.remove(), 650);
-  }, 3400);
+    sp.classList.add("out");                            // one line only: out, swap, in, so two can never overlap
+    kickSwap = setTimeout(() => { sp.innerHTML = L[kickI]; sp.classList.remove("out"); sp.classList.add("wait"); sp.offsetWidth; sp.classList.remove("wait"); }, 520);
+  }, 3600);
 }
 function applyLang() {
   const T = DATA[lang], y = app.scrollTop;
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(el => { el.innerHTML = T[el.dataset.t]; });
-  $("#full").innerHTML = T.full; $("#month").innerHTML = T.month; $("#where").innerHTML = T.where;
+  $("#month").innerHTML = T.month; $("#where").innerHTML = T.where;
   $("#sPlace").textContent = T.place;
   $("#sFor").textContent = T.reservedFor;
   $("#sGuest").textContent = guest ? guest : T.you;

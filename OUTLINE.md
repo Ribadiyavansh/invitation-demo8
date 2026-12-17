@@ -92,10 +92,10 @@ Each card is a full-screen cotton card: photo on the top 55%, letterpress text b
 | Card | Photo (no faces) | On the card |
 |---|---|---|
 | The weekend | Linen napkin and a tuberose stem on stone | A two-line note from the couple, and the weekend at a glance: four rows of day · time · event |
-| Mehendi | Hands resting on a linen tablecloth in shade, henna half-finished | Friday 8 Jan · 13:00 · The Garden Courtyard · Maps button · one line: *Long lunch, longer conversations* |
-| Sangeet | Villa terrace at night, lanterns, empty dance floor | Friday 8 Jan · 20:00 · The Terrace · Maps · *Dress: black tie, Indian or Western* |
-| The Wedding | A low stone platform on the lawn facing the sea, white flowers only, morning | Saturday 9 Jan · muhurat 10:42 · The Sea Lawn · Maps |
-| Reception | Long candle-lit table at dusk, seen from the end | Saturday 9 Jan · 19:30 · The Pavilion · Maps |
+| Mehendi | Hands resting on a linen tablecloth in shade, henna half-finished | Saturday 8 Jan · 13:00 · The Garden Courtyard · Maps button · one line: *Long lunch, longer conversations* |
+| Sangeet | Villa terrace at night, lanterns, empty dance floor | Saturday 8 Jan · 20:00 · The Terrace · Maps · *Dress: black tie, Indian or Western* |
+| The Wedding | A low stone platform on the lawn facing the sea, white flowers only, morning | Sunday 9 Jan · muhurat 10:42 · The Sea Lawn · Maps |
+| Reception | Long candle-lit table at dusk, seen from the end | Sunday 9 Jan · 19:30 · The Pavilion · Maps |
 | Getting there | Aerial-style view of the coastline and ferry | Ferry from Gateway of India, drive times, where to stay, two concierge contacts with Call and WhatsApp |
 | With love | Plain bone card | The blind-embossed monogram, families' and parents' names, and *We have kept a place for* **the Shah family**. A small link: `Read again` |
 
