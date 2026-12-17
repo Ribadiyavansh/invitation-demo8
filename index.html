@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meher & Vihaan · Alibaug · 8–9 January 2028</title>
+<meta name="description" content="A weekend by the sea. Tap the stone to enter.">
+<meta property="og:title" content="Meher & Vihaan · Alibaug · 8–9 January 2028">
+<meta property="og:description" content="A place has been kept for you. Tap the stone to enter.">
+<meta property="og:image" content="images/og-cover.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#231820">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600&family=Gotu&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/stone.jpg">
+<style>
+:root{
+  --stone:#CBB89D; --bone:#E7DCCB; --vein:#A39581; --smoke:#6E665E; --ink:#231820;
+  --light:#F1E8DA;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --serif:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans:"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --deva:"Gotu", "Noto Sans Devanagari", sans-serif;
+  --top:calc(env(safe-area-inset-top) + 58px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+
+/* the phone-shaped frame; on a desktop it sits in the middle of the screen */
+#frame{position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:var(--ink);container-type:size}
+@media (min-width:700px){#frame{height:min(100dvh,960px);top:50%;transform:translateY(-50%);box-shadow:0 40px 120px -40px #000}}
+
+/* the page itself scrolls (finger, mouse wheel, trackpad, keys) */
+#app{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;scroll-snap-type:y proximity;scrollbar-width:none;overscroll-behavior-y:contain}
+#app::-webkit-scrollbar{display:none}
+.locked #app{overflow:hidden}
+
+.lbl{font:500 11px/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+html[lang=hi] .lbl{font-family:var(--deva);font-weight:400;letter-spacing:.02em;font-size:12.5px;text-transform:none}
+
+/* ---------- language + card counter ---------- */
+#lang{position:absolute;z-index:40;top:max(18px, env(safe-area-inset-top));left:20px;display:flex;gap:10px;align-items:center;color:var(--light);transition:color .6s,opacity .6s}
+#lang button{padding:6px 0;opacity:.5;transition:opacity .3s}
+#lang button[aria-pressed=true]{opacity:1}
+#lang .dot{opacity:.4}
+#lang .hi{font-family:var(--deva);letter-spacing:0;font-size:13px}
+.locked #lang{color:var(--ink)}
+.zooming #lang{opacity:0}
+#nav{position:absolute;z-index:40;top:max(13px, env(safe-area-inset-top));right:10px;display:flex;align-items:center;color:var(--light);opacity:0;pointer-events:none;transition:opacity .5s}
+#nav.on{opacity:1;pointer-events:auto}
+#nav button{width:36px;height:36px;font:300 24px/1 var(--serif)}
+#count{font-variant-numeric:tabular-nums;min-width:66px;text-align:center}
+
+/* ---------- 1 · the stone ---------- */
+#stone{position:absolute;inset:0;z-index:50;cursor:pointer;background:var(--stone)}
+#slabWrap{position:absolute;inset:0;will-change:transform}
+#depth{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#slab{display:block;width:100%;height:100%;overflow:visible}
+#slab text{font-family:var(--serif)}
+#slab .hi-t{font-family:var(--deva)}
+#engrave{transition:opacity .8s ease}
+#lightUse{opacity:0;transition:opacity .55s ease}
+#lightUse.lit{opacity:.95}
+#enter{position:absolute;left:0;right:0;top:calc(100% - 150px);display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--ink);transition:opacity .5s}
+#enter .ring{position:relative;width:52px;height:52px;border-radius:50%;border:1px solid rgba(35,24,32,.45)}
+#enter .ring::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(35,24,32,.35);animation:breathe 2.6s ease-out infinite}
+#enter .ring::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--ink)}
+@keyframes breathe{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.zooming #enter{opacity:0}
+
+/* ---------- 2 · the hero ---------- */
+#hero{position:relative;height:calc(100cqh - 76px);overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column;
+  padding:calc(max(18px, env(safe-area-inset-top)) + 58px) 7cqw 0;background:#3c3a3e}
+#heroImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;transform:scale(1.22);transform-origin:50% 45%}
+#hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(35,24,32,.62) 0%,rgba(35,24,32,.2) 38%,rgba(35,24,32,0) 55%,rgba(35,24,32,.35) 100%)}
+#names{position:relative;z-index:2;color:var(--light)}
+#names h1{margin:0;font:300 17cqw/.92 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+#names h1 span{display:block;transition:letter-spacing 1.8s var(--ease),opacity 1.6s ease}
+#names .amp{font-style:italic;font-size:.6em;margin:.02em 0 0 13cqw;line-height:1}
+#names .n2{margin-left:9cqw}
+html[lang=hi] #names h1{font-family:var(--deva);font-weight:400;font-size:14cqw;line-height:1.15;letter-spacing:0}
+.pre #names h1 span{letter-spacing:.38em;opacity:0}
+#names.in .amp{transition-delay:.12s}
+#names.in .n2{transition-delay:.25s}
+
+/* the label: deep ink, readable over any photo */
+.tag{position:relative;z-index:2;margin-top:26px;padding:18px 20px 18px;color:var(--light);
+  background:rgba(35,24,32,.9);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1.2s var(--ease)}
+.tag::before{content:"";position:absolute;inset:6px;border:1px solid rgba(203,184,157,.32);pointer-events:none}
+#names.in ~ .tag{opacity:1;transform:none;transition-delay:.9s}
+.kick{position:relative;height:17px;color:var(--stone);overflow:hidden}
+.kick span{position:absolute;left:0;right:0;top:0;transition:opacity .6s,transform .6s var(--ease)}
+.kick span.out{opacity:0;transform:translateY(-10px)}
+.kick span.wait{opacity:0;transform:translateY(10px);transition:none}
+.full{margin:6px 0 0;font:400 22px/1.2 var(--serif);letter-spacing:-.005em}
+.full i{font-weight:300;color:var(--stone);padding:0 .12em}
+html[lang=hi] .full{font:400 18px/1.55 var(--deva)}
+.trow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin:12px 0 10px;padding:10px 0;border-top:1px solid rgba(203,184,157,.28);border-bottom:1px solid rgba(203,184,157,.28)}
+.trow .d{font:300 44px/.9 var(--serif);letter-spacing:-.02em}
+.trow .m{font:400 15px/1.25 var(--serif)}
+.trow .p{font:italic 300 15px/1.25 var(--serif);text-align:right;color:var(--stone)}
+html[lang=hi] .trow .m,html[lang=hi] .trow .p{font:400 13px/1.5 var(--deva)}
+.inv{margin:0;font:italic 300 15.5px/1.45 var(--serif);color:#e9dfcf}
+html[lang=hi] .inv{font:400 13.5px/1.75 var(--deva)}
+.tag{transition:opacity 1.2s ease .9s,transform 1.2s var(--ease) .9s}
+.pre .tag{opacity:0;transform:translateY(10px);transition:none}
+@keyframes tick{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+
+/* ---------- 3 · the stacking cards ---------- */
+#deck{position:relative;padding:10px 0 34px}
+.snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
+.card{position:sticky;top:var(--top);height:calc(100cqh - 58px - 24px - env(safe-area-inset-top));margin:0 14px 30px;
+  transform-origin:50% 0;will-change:transform;--dim:0}
+.card:last-child{margin-bottom:0}
+.card::before{content:"";position:absolute;inset:6px;box-shadow:0 26px 50px -22px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.25)}
+.sheet{position:absolute;inset:0;background:var(--bone) url(images/cotton.jpg) center/cover;background-blend-mode:multiply;
+  display:flex;flex-direction:column;overflow:hidden;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+/* a fine pressed frame line just inside the torn edge */
+.sheet::before{content:"";position:absolute;inset:9px;border:1px solid rgba(163,149,129,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);pointer-events:none;z-index:2}
+/* covered cards sink back slightly */
+.sheet::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--ink);opacity:calc(var(--dim) * .55);z-index:3}
+.ph{flex:0 0 var(--ph,42%);margin:18px 18px 0;background:#b9ad9c center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(35,24,32,.08)}
+.body{flex:1;display:flex;flex-direction:column;padding:18px 26px 24px;min-height:0;overflow-y:auto;scrollbar-width:none;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.body::-webkit-scrollbar{display:none}
+.top{display:flex;justify-content:space-between;align-items:baseline;color:var(--smoke)}
+.no{font:italic 300 20px/1 var(--serif);color:var(--vein)}
+.body h2{margin:6px 0 0;font:300 italic 11cqw/1.02 var(--serif);letter-spacing:-.015em}
+html[lang=hi] .body h2{font:400 8.4cqw/1.3 var(--deva);letter-spacing:0}
+.rule{flex:none;height:1px;background:var(--vein);opacity:.55;margin:14px 0 12px;box-shadow:0 1px 0 rgba(255,255,255,.5)}
+
+/* the date block: big enough to read at arm's length */
+.dt{display:flex;align-items:center;gap:14px}
+.dt .dd{font:300 15cqw/.82 var(--serif);letter-spacing:-.03em}
+.dt .dm{font:500 13px/1.35 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--smoke)}
+html[lang=hi] .dt .dm{font:400 14px/1.5 var(--deva);letter-spacing:0;text-transform:none}
+.dt .no{margin-left:auto;align-self:flex-start}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;column-gap:18px;row-gap:8px;align-items:baseline}
+dt{color:var(--smoke)}
+dd{margin:0;font:400 18px/1.25 var(--serif)}
+dd.big{font-size:23px}
+dd small{display:block;font:italic 300 14px/1.4 var(--serif);color:var(--smoke)}
+html[lang=hi] dd{font:400 15px/1.5 var(--deva)}
+html[lang=hi] dd.big{font-size:17px}
+html[lang=hi] dd small{font:400 12.5px/1.6 var(--deva)}
+.note{margin:10px 0 0;font:italic 300 16px/1.45 var(--serif);color:#4a3d44}
+html[lang=hi] .note{font:400 13.5px/1.75 var(--deva)}
+.go{margin-top:auto;align-self:flex-start;display:inline-flex;gap:10px;align-items:center;text-decoration:none;padding:12px 0 2px;border-bottom:1px solid var(--ink)}
+.go::after{content:"↗";font:400 14px/1 var(--sans);letter-spacing:0}
+
+/* the weekend */
+.lead{margin:10px 0 0;font:italic 300 16px/1.45 var(--serif)}
+html[lang=hi] .lead{font:400 13.5px/1.75 var(--deva)}
+.glance{list-style:none;margin:12px 0 0;padding:0}
+.glance button{display:grid;grid-template-columns:4.6em 5.4em 1fr;gap:8px;width:100%;text-align:left;align-items:baseline;padding:9px 0;border-top:1px solid rgba(163,149,129,.45)}
+.glance li:last-child button{border-bottom:1px solid rgba(163,149,129,.45)}
+.glance .w{font:400 17px/1 var(--serif)}
+.glance .w b{font-weight:500}
+.glance .t{font:400 15px/1 var(--serif);color:var(--smoke)}
+.glance .e{font:italic 400 18px/1 var(--serif)}
+html[lang=hi] .glance .w,html[lang=hi] .glance .t,html[lang=hi] .glance .e{font:400 13.5px/1.3 var(--deva)}
+
+/* the families (kankotri) */
+.fam{padding:2px 0}
+.fam .who{color:var(--smoke)}
+.fam .nm{margin:3px 0 4px;font:400 23px/1.15 var(--serif)}
+.fam .nm i{font-weight:300}
+html[lang=hi] .fam .nm{font:400 18px/1.45 var(--deva)}
+.fam p{margin:0;font:400 15px/1.45 var(--serif)}
+html[lang=hi] .fam p{font:400 13.5px/1.7 var(--deva)}
+html[lang=hi] .glance button{grid-template-columns:3.6em 7.6em 1fr}
+.fam .home{margin-top:5px;font:italic 300 15px/1.4 var(--serif);color:var(--smoke)}
+html[lang=hi] .fam .home{font:400 12.5px/1.7 var(--deva);color:var(--smoke)}
+.amp2{display:flex;align-items:center;gap:12px;margin:12px 0;color:var(--vein);font:italic 300 26px/1 var(--serif)}
+.amp2::before,.amp2::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
+.rows{display:grid;gap:12px}
+.rows .lbl{display:block;color:var(--smoke);margin-bottom:2px}
+.rows p{margin:0;font:400 16px/1.45 var(--serif)}
+.rows p i{color:var(--smoke)}
+html[lang=hi] .rows p{font:400 13px/1.75 var(--deva)}
+.tahuko{margin-top:auto;padding:14px 16px;border:1px dashed rgba(163,149,129,.8);background:rgba(255,255,255,.18)}
+.tahuko p{margin:6px 0 0;font:italic 400 17px/1.4 var(--serif)}
+.tahuko .sig{font:italic 300 15px/1.3 var(--serif);color:var(--smoke);text-align:right}
+html[lang=hi] .tahuko p{font:400 13.5px/1.75 var(--deva)}
+
+/* text-only cards sit in the middle of the sheet, like a printed card */
+.k-family .body,.k-bless .body,.k-welcome .body{justify-content:center}
+.k-welcome .tahuko{margin-top:24px}
+
+/* the gallery */
+.k-gallery .body{padding:18px 0 20px}
+.k-gallery .head{padding:0 26px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 26px 4px;scrollbar-width:none;flex:1;min-height:0}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 78%;margin:0;scroll-snap-align:center;display:flex;flex-direction:column;min-height:0}
+.strip button{flex:1;min-height:0;background:#b9ad9c center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(35,24,32,.08)}
+.strip figcaption{padding:9px 2px 0}
+.strip figcaption b{display:block;font:italic 400 17px/1.2 var(--serif)}
+.strip figcaption span{color:var(--smoke)}
+html[lang=hi] .strip figcaption b{font:400 14px/1.4 var(--deva)}
+.gfoot{display:flex;justify-content:space-between;padding:10px 26px 0;color:var(--smoke)}
+
+/* travel */
+.how p{margin:0 0 9px;font:400 15px/1.42 var(--serif)}
+html[lang=hi] .how p{font:400 12.5px/1.7 var(--deva)}
+.how .lbl{display:block;color:var(--smoke);margin-bottom:1px}
+.ppl{margin-top:auto;display:grid;gap:0;padding-top:4px}
+.ppl div{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid rgba(163,149,129,.45);padding:9px 0}
+.ppl div:last-child{border-bottom:1px solid rgba(163,149,129,.45)}
+.ppl span{font:italic 400 17px/1.2 var(--serif)}
+html[lang=hi] .ppl span{font:400 14px/1.4 var(--deva)}
+.ppl .act{display:flex;gap:14px;margin:0;flex:none}
+.ppl a{text-decoration:none;border-bottom:1px solid currentColor}
+
+/* with love */
+.love .body{justify-content:center;text-align:center;padding:30px 26px}
+.emboss{font:400 32cqw/1 var(--serif);color:var(--bone);letter-spacing:-.06em;margin:0 0 16px;
+  text-shadow:-1px -1px 1px rgba(255,255,255,.85),1px 2px 2px rgba(60,40,30,.28)}
+.emboss i{font-weight:300}
+.love .fm{margin:0;font:400 18px/1.5 var(--serif)}
+html[lang=hi] .love .fm{font:400 14.5px/1.8 var(--deva)}
+.love .kept{margin:22px auto 0;max-width:26ch;font:italic 300 19px/1.4 var(--serif)}
+.love .kept b{font-style:normal;font-weight:400;display:block;font-size:24px;margin-top:4px}
+html[lang=hi] .love .kept{font:400 15px/1.8 var(--deva)}
+.again{margin:26px auto 0;display:inline-block;border-bottom:1px solid var(--ink);padding:10px 0 2px}
+
+/* small phones */
+@media (max-height:720px){
+  .ph{margin:14px 14px 0}
+  .body{padding:14px 22px 18px}
+  .k-weekend .sheet{--ph:30%!important}
+  .k-travel .sheet{--ph:22%!important}
+  .dt .dd{font-size:13cqw}
+  .how p{font-size:14px;line-height:1.36;margin-bottom:6px}
+  .fam .nm{font-size:20px}.fam p,.fam .home{font-size:14px}
+  .rows{gap:9px}.rows p{font-size:15px}
+  .amp2{margin:8px 0}
+  .tag{margin-top:18px;padding:14px 18px}.trow{margin:9px 0 8px;padding:8px 0}.trow .d{font-size:38px}
+}
+
+/* lightbox */
+#lb{position:absolute;inset:0;z-index:60;background:rgba(20,13,18,.96);display:none;flex-direction:column}
+#lb.on{display:flex}
+#lbStrip{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#lbStrip::-webkit-scrollbar{display:none}
+#lbStrip figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;padding:70px 16px 30px;color:var(--light)}
+#lbStrip img{width:100%;max-height:78%;object-fit:contain}
+#lbStrip figcaption{padding:14px 4px 0}
+#lbStrip figcaption b{display:block;font:italic 400 20px/1.2 var(--serif)}
+#lbStrip figcaption span{color:var(--stone)}
+#lbClose{position:absolute;top:max(14px, env(safe-area-inset-top));right:14px;color:var(--light);padding:10px}
+
+/* reduced motion / link preview */
+@media (prefers-reduced-motion:reduce){
+  #names h1 span{transition:opacity .6s!important}
+  .pre #names h1 span{letter-spacing:-.02em}
+  #app{scroll-behavior:auto}
+}
+.og *,.og *::before,.og *::after{transition:none!important;animation:none!important}
+.og #frame{max-width:none;height:100vh;transform:none;top:0;container-type:normal}
+.og #stone,.og #deck,.og #nav,.og #lang,.og .tag{display:none}
+.og #hero{height:100vh;padding:60px 72px}
+.og #heroImg{transform:scaleX(-1)!important;object-position:50% 78%}
+.og #names h1{font-size:128px}
+.og #names .amp{margin-left:90px}.og #names .n2{margin-left:64px}
+.og #names::after{content:"Alibaug · 8—9 January 2028";display:block;margin-top:34px;font:500 13px/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+
+noscript{position:fixed;inset:0;z-index:99;overflow:auto;background:var(--bone);padding:40px 28px;font:400 17px/1.6 var(--serif)}
+</style>
+</head>
+<body>
+<div id="frame" class="locked">
+
+  <div id="app">
+    <!-- 2 · the photo waiting behind the stone -->
+    <section id="hero">
+      <img id="heroImg" src="images/hero-villa.jpg" alt="" decoding="async">
+      <div id="names" class="pre-names">
+        <h1><span class="n1" data-t="n1"></span><span class="amp">&amp;</span><span class="n2" data-t="n2"></span></h1>
+      </div>
+      <div class="tag" aria-live="polite">
+        <p class="lbl kick" id="kick"></p>
+        <p class="full" id="full"></p>
+        <div class="trow"><span class="d" data-t="dates"></span><span class="m" id="month"></span><span class="p" id="where"></span></div>
+        <p class="inv" data-t="line"></p>
+      </div>
+    </section>
+
+    <!-- 3 · the cards -->
+    <section id="deck" aria-label="The weekend"></section>
+  </div>
+
+  <!-- 1 · the travertine slab -->
+  <div id="stone" role="button" tabindex="0" aria-label="Enter">
+    <div id="slabWrap">
+      <svg id="slab" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid meet" aria-hidden="true" overflow="visible">
+        <defs>
+          <g id="mono"><text id="tM" font-size="210" font-weight="500" font-family="Newsreader, Georgia, serif">M</text><text id="tV" font-size="210" font-weight="500" font-family="Newsreader, Georgia, serif">V</text></g>
+          <pattern id="stonePat" patternUnits="userSpaceOnUse" x="-200" y="-280" width="790" height="1404">
+            <rect width="790" height="1404" fill="#CBB89D"/>
+            <image href="images/stone.jpg" width="790" height="1404" preserveAspectRatio="xMidYMid slice"/>
+          </pattern>
+          <mask id="cut" maskUnits="userSpaceOnUse" x="-200" y="-280" width="790" height="1404">
+            <rect x="-200" y="-280" width="790" height="1404" fill="#fff"/>
+            <use href="#mono" fill="#000"/>
+          </mask>
+          <!-- a cut into stone: light from the top left, so the top-left inner wall is in shadow and the lower-right wall catches light -->
+          <filter id="carve" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+            <feFlood flood-color="#3a2817" flood-opacity=".34"/><feComposite in2="SourceAlpha" operator="in" result="darken"/>
+            <feOffset in="SourceAlpha" dx="3" dy="4" result="o1"/><feGaussianBlur in="o1" stdDeviation="2" result="b1"/>
+            <feComposite in="SourceAlpha" in2="b1" operator="out" result="rim1"/>
+            <feFlood flood-color="#1e140b" flood-opacity=".8"/><feComposite in2="rim1" operator="in" result="shade"/>
+            <feOffset in="SourceAlpha" dx="-1.4" dy="-1.8" result="o2"/><feGaussianBlur in="o2" stdDeviation=".7" result="b2"/>
+            <feComposite in="SourceAlpha" in2="b2" operator="out" result="rim2"/>
+            <feFlood flood-color="#fff4e2" flood-opacity=".7"/><feComposite in2="rim2" operator="in" result="catch"/>
+            <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="darken"/><feMergeNode in="shade"/><feMergeNode in="catch"/></feMerge>
+          </filter>
+          <filter id="carveSm" x="-5%" y="-30%" width="110%" height="160%" color-interpolation-filters="sRGB">
+            <feFlood flood-color="#3a2817" flood-opacity=".42"/><feComposite in2="SourceAlpha" operator="in" result="darken"/>
+            <feOffset in="SourceAlpha" dx=".7" dy=".9" result="o1"/><feGaussianBlur in="o1" stdDeviation=".35" result="b1"/>
+            <feComposite in="SourceAlpha" in2="b1" operator="out" result="rim1"/>
+            <feFlood flood-color="#1e140b" flood-opacity=".7"/><feComposite in2="rim1" operator="in" result="shade"/>
+            <feOffset in="SourceAlpha" dx="-.4" dy="-.5" result="o2"/>
+            <feComposite in="SourceAlpha" in2="o2" operator="out" result="rim2"/>
+            <feFlood flood-color="#fff4e2" flood-opacity=".6"/><feComposite in2="rim2" operator="in" result="catch"/>
+            <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="darken"/><feMergeNode in="shade"/><feMergeNode in="catch"/></feMerge>
+          </filter>
+          <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#efb469"/>
+          </linearGradient>
+          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="g"/>
+            <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <linearGradient id="sweep" x1="0" y1="0" x2="1" y2=".35">
+            <stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".13"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <g mask="url(#cut)">
+          <rect x="-200" y="-280" width="790" height="1404" fill="url(#stonePat)"/>
+          <!-- one slow light sweep across the honed surface -->
+          <rect x="-390" y="-280" width="780" height="1404" fill="url(#sweep)">
+            <animate attributeName="x" values="-560;390" dur="7s" begin="1s" repeatCount="indefinite"/>
+          </rect>
+        </g>
+        <use id="engrave" href="#mono" fill="url(#stonePat)" filter="url(#carve)"/>
+        <use id="lightUse" href="#mono" fill="url(#warm)" filter="url(#glow)"/>
+
+        <g id="slabText" fill="url(#stonePat)" filter="url(#carveSm)" text-anchor="middle">
+          <text id="sPlace" x="195" y="168" font-size="11.5" letter-spacing="4.2" font-weight="600"></text>
+          <rect x="185" y="186" width="20" height="1.2"/>
+          <rect x="175" y="548" width="40" height="1.2"/>
+          <text id="sFor" x="195" y="590" font-size="17" font-style="italic" font-weight="400"></text>
+          <text id="sGuest" x="195" y="628" font-size="27" font-weight="500"></text>
+        </g>
+      </svg>
+    </div>
+    <div id="enter"><span class="ring" aria-hidden="true"></span><span id="enterTxt" class="lbl" data-t="enter"></span></div>
+  </div>
+
+  <div id="lang" class="lbl" role="group" aria-label="Language">
+    <button data-l="en" aria-pressed="true">EN</button><span class="dot">·</span><button data-l="hi" class="hi" aria-pressed="false">हि</button>
+  </div>
+  <div id="nav" class="lbl">
+    <button id="prev" aria-label="Previous card">‹</button><span id="count">01 / 11</span><button id="next" aria-label="Next card">›</button>
+  </div>
+
+  <div id="lb" role="dialog" aria-label="Photographs">
+    <div id="lbStrip"></div>
+    <button id="lbClose" class="lbl" data-t="close"></button>
+  </div>
+</div>
+
+<noscript>
+  <h1>Meher &amp; Vihaan</h1>
+  <p>Alibaug · 8–9 January 2028<br>Villa Sagarika, Awas, Alibaug</p>
+  <p>Mehendi · Friday 8 January · 1.00 pm<br>Sangeet · Friday 8 January · 8.00 pm<br>The Wedding · Saturday 9 January · muhurat 10.42 am<br>Reception · Saturday 9 January · 7.30 pm</p>
+  <p>With love, the Sethna and Malhotra families</p>
+</noscript>
+
+<script>
+/* =====================================================================
+   EVERYTHING A NEW COUPLE NEEDS TO CHANGE IS IN THIS ONE BLOCK
+   ===================================================================== */
+const DATA = {
+  initials: ["M", "V"],
+  mapsTo: "Awas Beach, Alibaug, Maharashtra",
+  phones: [
+    { en: "Zubin Sethna", hi: "ज़ुबिन सेठना", tel: "+919820000001" },
+    { en: "Anaya Malhotra", hi: "अनाया मल्होत्रा", tel: "+919820000002" }
+  ],
+  gallery: [
+    { img: "images/g1.jpg", en: ["Where it began", "Kala Ghoda, 2022"], hi: ["जहाँ शुरुआत हुई", "काला घोड़ा, 2022"] },
+    { img: "images/g2.jpg", en: ["Our first trip", "Hampi, 2023"], hi: ["पहली साथ यात्रा", "हम्पी, 2023"] },
+    { img: "images/g3.jpg", en: ["The question", "Alibaug, 2025"], hi: ["वो सवाल", "अलीबाग, 2025"] },
+    { img: "images/g4.jpg", en: ["Monsoon walks", "Marine Drive, 2025"], hi: ["मानसून की सैर", "मरीन ड्राइव, 2025"] },
+    { img: "images/g5.jpg", en: ["Sunday mornings", "Bandra, 2026"], hi: ["रविवार की सुबहें", "बांद्रा, 2026"] },
+    { img: "images/g6.jpg", en: ["Practising the steps", "Mumbai, 2027"], hi: ["कदमों का अभ्यास", "मुंबई, 2027"] }
+  ],
+  en: {
+    n1: "Meher", n2: "Vihaan",
+    full: "Meher Sethna <i>&amp;</i> Vihaan Malhotra",
+    kick: ["The wedding of", "Reserved for {guest}", "Two days by the sea"],
+    dates: "8—9", month: "January<br>2028", where: "Villa Sagarika<br>Alibaug",
+    place: "ALIBAUG · JANUARY 2028",
+    reservedFor: "Reserved for", you: "you",
+    enter: "Tap to enter",
+    line: "The Sethna and Malhotra families request the pleasure of your company for a weekend by the sea.",
+    directions: "Directions", call: "Call", wa: "WhatsApp", time: "Time", place2: "Place", close: "Close ×",
+    estate: "Villa Sagarika, Awas, Alibaug",
+    swipe: "Swipe · tap to enlarge"
+  },
+  hi: {
+    n1: "मेहर", n2: "विहान",
+    full: "मेहर सेठना <i>&amp;</i> विहान मल्होत्रा",
+    kick: ["शुभ विवाह", "आरक्षित · {guest}", "समुद्र किनारे दो दिन"],
+    dates: "8–9", month: "जनवरी<br>2028", where: "विला सागरिका<br>अलीबाग",
+    place: "अलीबाग · जनवरी 2028",
+    reservedFor: "आरक्षित", you: "आपके लिए",
+    enter: "प्रवेश के लिए स्पर्श करें",
+    line: "सेठना और मल्होत्रा परिवार, समुद्र किनारे एक सप्ताहांत में आपकी उपस्थिति का सादर अनुरोध करते हैं।",
+    directions: "रास्ता देखें", call: "कॉल", wa: "व्हाट्सऐप", time: "समय", place2: "स्थान", close: "बंद करें ×",
+    estate: "विला सागरिका, आवास, अलीबाग",
+    swipe: "सरकाएँ · बड़ा देखने के लिए स्पर्श करें"
+  },
+  cards: [
+    { kind: "weekend", img: "images/weekend.jpg", ph: "36%",
+      en: { label: "The weekend", title: "Two days by the sea",
+            lead: "We wanted everyone we love in one place, with nowhere to rush off to. Come for the ceremonies; stay for the long evenings." },
+      hi: { label: "सप्ताहांत", title: "समुद्र किनारे दो दिन",
+            lead: "हम चाहते थे कि हमारे सभी अपने एक जगह हों, बिना किसी जल्दी के। रस्मों के लिए आइए, लंबी शामों के लिए रुकिए।" } },
+    { kind: "family",
+      en: { label: "The families", title: "Two families, one table",
+            bride: { who: "The bride", nm: "Chi. Meher Sethna", rel: ["Daughter of Mrs Freny &amp; Mr Cyrus Sethna", "Granddaughter of Mrs Dina &amp; Late Mr Rustom Sethna"], home: "Native place · Navsari, Gujarat" },
+            groom: { who: "The groom", nm: "Chi. Vihaan Malhotra", rel: ["Son of Mrs Kavita &amp; Mr Rajiv Malhotra", "Grandson of Mrs Shanti &amp; Mr Om Prakash Malhotra"], home: "Native place · Amritsar, Punjab" } },
+      hi: { label: "परिवार", title: "दो परिवार, एक आँगन",
+            bride: { who: "कन्या", nm: "चि. मेहर सेठना", rel: ["श्रीमती फ़्रेनी एवं श्री साइरस सेठना की सुपुत्री", "श्रीमती दीना एवं स्व. श्री रुस्तम सेठना की पौत्री"], home: "मूल निवास · नवसारी, गुजरात" },
+            groom: { who: "वर", nm: "चि. विहान मल्होत्रा", rel: ["श्रीमती कविता एवं श्री राजीव मल्होत्रा के सुपुत्र", "श्रीमती शांति एवं श्री ओम प्रकाश मल्होत्रा के पौत्र"], home: "मूल निवास · अमृतसर, पंजाब" } } },
+    { kind: "event", img: "images/mehendi.jpg", day: { en: ["Fri", "8"], hi: ["शुक्र", "8"] },
+      en: { d: "08", wd: "Friday", my: "January 2028", title: "Mehendi", time: "1.00 pm", venue: "The Garden Courtyard", note: "Long lunch, longer conversations." },
+      hi: { d: "08", wd: "शुक्रवार", my: "जनवरी 2028", title: "मेहंदी", time: "दोपहर 1:00 बजे", venue: "गार्डन कोर्टयार्ड", note: "लंबा लंच, और उससे भी लंबी बातें।" } },
+    { kind: "event", img: "images/sangeet.jpg", day: { en: ["Fri", "8"], hi: ["शुक्र", "8"] },
+      en: { d: "08", wd: "Friday", my: "January 2028", title: "Sangeet", time: "8.00 pm", venue: "The Terrace", note: "Black tie, Indian or Western." },
+      hi: { d: "08", wd: "शुक्रवार", my: "जनवरी 2028", title: "संगीत", time: "रात 8:00 बजे", venue: "द टैरेस", note: "पहनावा: ब्लैक टाई, भारतीय या पाश्चात्य।" } },
+    { kind: "event", img: "images/wedding.jpg", day: { en: ["Sat", "9"], hi: ["शनि", "9"] },
+      en: { d: "09", wd: "Saturday", my: "January 2028", title: "The Wedding", time: "Muhurat 10.42 am", venue: "The Sea Lawn", note: "Please be seated by a quarter past ten." },
+      hi: { d: "09", wd: "शनिवार", my: "जनवरी 2028", title: "विवाह", time: "मुहूर्त सुबह 10:42", venue: "सी लॉन", note: "कृपया सवा दस बजे तक अपना स्थान ग्रहण करें।" } },
+    { kind: "event", img: "images/reception.jpg", day: { en: ["Sat", "9"], hi: ["शनि", "9"] },
+      en: { d: "09", wd: "Saturday", my: "January 2028", title: "Reception", time: "7.30 pm", venue: "The Pavilion", note: "Dinner under the sky, dancing after." },
+      hi: { d: "09", wd: "शनिवार", my: "जनवरी 2028", title: "रिसेप्शन", time: "शाम 7:30 बजे", venue: "द पवेलियन", note: "खुले आसमान के नीचे रात्रिभोज, फिर नृत्य।" } },
+    { kind: "gallery",
+      en: { label: "Our story", title: "Before the wedding" },
+      hi: { label: "हमारी कहानी", title: "शादी से पहले" } },
+    { kind: "bless",
+      en: { label: "Blessings", title: "With blessings",
+            rows: [["Blessings of", "Mrs Dina Sethna<br>Mrs Shanti &amp; Mr Om Prakash Malhotra<br><i>and in loving memory of Late Mr Rustom Sethna</i>"],
+                   ["Maternal families · Mosal", "Meher: Mrs Roshan &amp; Mr Jehangir Mistry, Surat<br>Vihaan: Mrs Neeta &amp; Mr Anil Kapoor, New Delhi"],
+                   ["Invited by", "Mrs Freny &amp; Mr Cyrus Sethna<br>Mrs Kavita &amp; Mr Rajiv Malhotra"]] },
+      hi: { label: "आशीर्वाद", title: "आशीर्वाद सहित",
+            rows: [["आशीर्वाद", "श्रीमती दीना सेठना<br>श्रीमती शांति एवं श्री ओम प्रकाश मल्होत्रा<br><i>स्व. श्री रुस्तम सेठना की पुण्य स्मृति में</i>"],
+                   ["ननिहाल · मोसाल", "मेहर: श्रीमती रोशन एवं श्री जहाँगीर मिस्त्री, सूरत<br>विहान: श्रीमती नीता एवं श्री अनिल कपूर, नई दिल्ली"],
+                   ["निमंत्रक", "श्रीमती फ़्रेनी एवं श्री साइरस सेठना<br>श्रीमती कविता एवं श्री राजीव मल्होत्रा"]] } },
+    { kind: "welcome",
+      en: { label: "Welcome", title: "Waiting for you",
+            rows: [["Eagerly awaiting you · Swagat", "Zubin &amp; Tanaz Sethna · Anaya &amp; Rohan Malhotra · Farhad &amp; Shirin Mistry · Kunal &amp; Ritika Kapoor<br><i>and all the Sethna, Malhotra, Mistry and Kapoor families</i>"]],
+            tahuko: { lbl: "A note from the little ones", txt: "Meher didi and Vihaan bhaiya are getting married! Come early, eat everything, and dance with us at the Sangeet.", sig: "— Zara, Kian &amp; Aarav" } },
+      hi: { label: "स्वागत", title: "आपकी प्रतीक्षा में",
+            rows: [["स्वागतोत्सुक", "ज़ुबिन एवं तनाज़ सेठना · अनाया एवं रोहन मल्होत्रा · फ़रहाद एवं शिरीन मिस्त्री · कुणाल एवं रितिका कपूर<br><i>तथा समस्त सेठना, मल्होत्रा, मिस्त्री एवं कपूर परिवार</i>"]],
+            tahuko: { lbl: "नन्हे-मुन्नों की ओर से", txt: "मेहर दीदी और विहान भैया की शादी है! जल्दी आना, खूब खाना, और संगीत में हमारे साथ नाचना।", sig: "— ज़ारा, कियान और आरव" } } },
+    { kind: "travel", img: "images/getting-there.jpg", ph: "26%",
+      en: { label: "Travel &amp; stay", title: "Getting there",
+            how: [["By sea", "Ferry from the Gateway of India to Mandwa, 45 minutes. Our cars will be waiting at the jetty."],
+                  ["By road", "About three hours from Mumbai by the coastal road."],
+                  ["Staying", "A room is held for every family at the villa or a house nearby. Your room card follows separately."]] },
+      hi: { label: "यात्रा और ठहराव", title: "कैसे पहुँचें",
+            how: [["समुद्र मार्ग", "गेटवे ऑफ़ इंडिया से मांडवा तक फ़ेरी, 45 मिनट। जेट्टी पर हमारी गाड़ियाँ आपका इंतज़ार करेंगी।"],
+                  ["सड़क मार्ग", "मुंबई से तटीय सड़क द्वारा लगभग तीन घंटे।"],
+                  ["ठहरना", "हर परिवार के लिए विला या पास के घर में कमरा रखा गया है। आपका रूम कार्ड अलग से भेजा जाएगा।"]] } },
+    { kind: "love",
+      en: { label: "With love", fam: "Mrs Freny &amp; Mr Cyrus Sethna<br>Mrs Kavita &amp; Mr Rajiv Malhotra", kept: "We have kept a place for", again: "Read again" },
+      hi: { label: "सप्रेम", fam: "श्रीमती फ़्रेनी एवं श्री साइरस सेठना<br>श्रीमती कविता एवं श्री राजीव मल्होत्रा", kept: "हमने एक स्थान रखा है", again: "फिर से पढ़ें" } }
+  ]
+};
+
+/* ===================================================================== */
+const Q = new URLSearchParams(location.search);
+const $ = (s, r = document) => r.querySelector(s);
+const frame = $("#frame"), app = $("#app"), deck = $("#deck");
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const guest = (Q.get("for") || "").replace(/[<>]/g, "").trim().slice(0, 40);
+let lang = Q.get("lang") || localStorage.getItem("maison-lang") || "en";
+if (!DATA[lang]) lang = "en";
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const maps = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(DATA.mapsTo);
+const pad = n => String(n).padStart(2, "0");
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const N = DATA.cards.length;
+
+/* ---------- deckled cotton edge, drawn once and used as a mask on every card ---------- */
+function deckleMask() {
+  const W = 600, H = 1100, c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  const edge = (len, amp) => { const pts = []; let v = 0; for (let i = 0; i <= len; i += 3) { v = v * .6 + (Math.random() - .5) * amp; pts.push(v); } return pts; };
+  const m = 5, a = 3.2;
+  const top = edge(W, a), right = edge(H, a), bot = edge(W, a), left = edge(H, a);
+  x.filter = "blur(.6px)";
+  x.beginPath();
+  top.forEach((d, i) => x.lineTo(i * 3, m + Math.abs(d)));
+  right.forEach((d, i) => x.lineTo(W - m - Math.abs(d), i * 3));
+  bot.slice().reverse().forEach((d, i) => x.lineTo(W - i * 3, H - m - Math.abs(d)));
+  left.slice().reverse().forEach((d, i) => x.lineTo(m + Math.abs(d), H - i * 3));
+  x.closePath(); x.fillStyle = "#000"; x.fill();
+  return c.toDataURL("image/png");
+}
+const DECKLE = deckleMask();
+
+/* ---------- build the cards ---------- */
+function renderCards() {
+  const T = DATA[lang];
+  deck.innerHTML = DATA.cards.map((c, i) => {
+    const t = c[lang], no = pad(i + 1);
+    const top = `<div class="top"><span class="lbl">${t.label}</span><span class="no">${no}</span></div>`;
+    let body = "";
+    if (c.kind === "weekend") {
+      const rows = DATA.cards.map((e, j) => e.kind === "event"
+        ? `<li><button data-go="${j}"><span class="w"><b>${e.day[lang][1]}</b> ${e.day[lang][0]}</span><span class="t">${e[lang].time.replace(/^(Muhurat|मुहूर्त) /, "")}</span><span class="e">${e[lang].title}</span></button></li>` : "").join("");
+      body = `${top}<h2>${t.title}</h2><p class="lead">${t.lead}</p><ul class="glance">${rows}</ul>`;
+    } else if (c.kind === "family") {
+      const p = f => `<div class="fam"><span class="lbl who">${f.who}</span><p class="nm">${f.nm}</p>${f.rel.map(r => `<p>${r}</p>`).join("")}<p class="home">${f.home}</p></div>`;
+      body = `${top}<h2>${t.title}</h2><div class="rule"></div>${p(t.bride)}<div class="amp2">&amp;</div>${p(t.groom)}`;
+    } else if (c.kind === "event") {
+      body = `<div class="dt"><span class="dd">${t.d}</span><span class="dm">${t.wd}<br>${t.my}</span><span class="no">${no}</span></div>
+        <h2>${t.title}</h2><div class="rule"></div>
+        <dl><dt class="lbl">${T.time}</dt><dd class="big">${t.time}</dd><dt class="lbl">${T.place2}</dt><dd>${t.venue}<small>${T.estate}</small></dd></dl>
+        <p class="note">${t.note}</p>
+        <a class="go lbl" href="${maps}" target="_blank" rel="noopener">${T.directions}</a>`;
+    } else if (c.kind === "gallery") {
+      body = `<div class="head">${top}<h2>${t.title}</h2></div>
+        <div class="strip">${DATA.gallery.map((g, k) => `<figure><button data-photo="${k}" style="background-image:url(${g.img})" aria-label="${g[lang][0]}"></button><figcaption><b>${g[lang][0]}</b><span class="lbl">${g[lang][1]}</span></figcaption></figure>`).join("")}</div>
+        <div class="gfoot lbl"><span>${T.swipe}</span><span class="gc">1 / ${DATA.gallery.length}</span></div>`;
+    } else if (c.kind === "bless") {
+      body = `${top}<h2>${t.title}</h2><div class="rule"></div><div class="rows">${t.rows.map(r => `<div><span class="lbl">${r[0]}</span><p>${r[1]}</p></div>`).join("")}</div>`;
+    } else if (c.kind === "welcome") {
+      body = `${top}<h2>${t.title}</h2><div class="rule"></div><div class="rows">${t.rows.map(r => `<div><span class="lbl">${r[0]}</span><p>${r[1]}</p></div>`).join("")}</div>
+        <div class="tahuko"><span class="lbl" style="color:var(--smoke)">${t.tahuko.lbl}</span><p>${t.tahuko.txt}</p><p class="sig">${t.tahuko.sig}</p></div>`;
+    } else if (c.kind === "travel") {
+      body = `${top}<h2>${t.title}</h2><div class="rule"></div>
+        <div class="how">${t.how.map(h => `<p><span class="lbl">${h[0]}</span>${h[1]}</p>`).join("")}</div>
+        <div class="ppl">${DATA.phones.map(p => `<div><span>${p[lang]}</span><p class="lbl act"><a href="tel:${p.tel}">${T.call}</a><a href="https://wa.me/${p.tel.replace("+", "")}" target="_blank" rel="noopener">${T.wa}</a></p></div>`).join("")}</div>`;
+    } else {
+      body = `<p class="emboss" aria-hidden="true">${DATA.initials[0]}<i>&amp;</i>${DATA.initials[1]}</p>
+        <p class="lbl" style="color:var(--smoke);margin:0 0 10px">${t.label}</p>
+        <p class="fm">${t.fam}</p>
+        <p class="kept">${t.kept}<b>${esc(guest || T.you)}</b></p>
+        <button class="again lbl" data-again>${t.again}</button>`;
+    }
+    const ph = c.img ? `<div class="ph" style="background-image:url(${c.img})"></div>` : "";
+    return `<article class="card k-${c.kind} ${c.kind === "love" ? "love" : ""}"><div class="sheet" style="--ph:${c.ph || "42%"}">${ph}<div class="body">${body}</div></div></article>`;
+  }).join("") + DATA.cards.map(() => `<i class="snap"></i>`).join("");
+  const mask = `url(${DECKLE})`;
+  deck.querySelectorAll(".sheet").forEach(s => { s.style.webkitMaskImage = mask; s.style.maskImage = mask; });
+  deck.querySelectorAll(".strip").forEach(s => s.addEventListener("scroll", () => {
+    const k = Math.round(s.scrollLeft / (s.firstElementChild.offsetWidth + 12));
+    s.parentElement.querySelector(".gc").textContent = `${k + 1} / ${DATA.gallery.length}`;
+  }, { passive: true }));
+  measure();
+}
+
+/* ---------- scrolling: stacking, counter, snap points ---------- */
+let G = { base: 0, step: 1 }, cards = [], idx = 0, ticking = false;
+function measure() {
+  cards = [...deck.querySelectorAll(".card")];
+  if (!cards.length) return;
+  const h = cards[0].offsetHeight, gap = parseFloat(getComputedStyle(cards[0]).marginBottom) || 30;
+  const topPx = parseFloat(getComputedStyle(cards[0]).top) || 58;
+  G = { step: h + gap, base: deck.offsetTop + 10 - topPx };
+  deck.querySelectorAll(".snap").forEach((s, i) => { s.style.top = (10 - topPx + i * G.step) + "px"; });
+  onScroll();
+}
+function onScroll() {
+  ticking = false;
+  const s = app.scrollTop;
+  cards.forEach((c, i) => {
+    const p = Math.min(1, Math.max(0, (s - (G.base + i * G.step)) / G.step));
+    if (c._p === p) return; c._p = p;
+    c.style.transform = p ? `translateY(${-p * 12}px) scale(${1 - p * .06})` : "";
+    c.style.setProperty("--dim", p.toFixed(3));
+  });
+  idx = Math.min(N - 1, Math.max(0, Math.round((s - G.base) / G.step)));
+  $("#count").textContent = `${pad(idx + 1)} / ${pad(N)}`;
+  $("#nav").classList.toggle("on", s > G.base - G.step * .45);
+}
+app.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener("resize", () => { measure(); placeEnter(); });
+function goTo(j) {
+  const y = j < 0 ? 0 : G.base + Math.min(N - 1, j) * G.step;
+  app.scrollTo({ top: y, behavior: REDUCED ? "auto" : "smooth" });
+}
+$("#next").addEventListener("click", () => goTo(idx + 1));
+$("#prev").addEventListener("click", () => goTo(idx - 1));
+deck.addEventListener("click", e => {
+  const go = e.target.closest("[data-go]"); if (go) { goTo(+go.dataset.go); return; }
+  const ph = e.target.closest("[data-photo]"); if (ph) { openLb(+ph.dataset.photo); return; }
+  if (e.target.closest("[data-again]")) restart();
+});
+
+/* ---------- photo lightbox ---------- */
+const lb = $("#lb"), lbStrip = $("#lbStrip");
+function openLb(k) {
+  lbStrip.innerHTML = DATA.gallery.map(g => `<figure><img src="${g.img}" alt="${g[lang][0]}"><figcaption><b>${g[lang][0]}</b><span class="lbl">${g[lang][1]}</span></figcaption></figure>`).join("");
+  lb.classList.add("on");
+  lbStrip.scrollLeft = k * lbStrip.clientWidth;
+}
+$("#lbClose").addEventListener("click", () => lb.classList.remove("on"));
+addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
+
+/* ---------- text ---------- */
+let kickTimer = 0, kickI = 0;
+function kickLines() { return DATA[lang].kick.map(k => k.replace("{guest}", guest ? esc(guest) : DATA[lang].you)).filter(k => guest || !/Reserved|आरक्षित/.test(k)); }
+function runKick() {
+  clearInterval(kickTimer);
+  const el = $("#kick"), L = kickLines(); kickI = 0;
+  el.innerHTML = `<span>${L[0]}</span>`;
+  if (REDUCED || Q.has("og")) return;
+  kickTimer = setInterval(() => {
+    kickI = (kickI + 1) % L.length;
+    const old = el.firstElementChild, nu = document.createElement("span");
+    nu.className = "wait"; nu.innerHTML = L[kickI]; el.appendChild(nu);
+    old.classList.add("out"); nu.offsetWidth; nu.classList.remove("wait");
+    setTimeout(() => old.remove(), 650);
+  }, 3400);
+}
+function applyLang() {
+  const T = DATA[lang], y = app.scrollTop;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { el.innerHTML = T[el.dataset.t]; });
+  $("#full").innerHTML = T.full; $("#month").innerHTML = T.month; $("#where").innerHTML = T.where;
+  $("#sPlace").textContent = T.place;
+  $("#sFor").textContent = T.reservedFor;
+  $("#sGuest").textContent = guest ? guest : T.you;
+  ["sFor", "sGuest", "sPlace"].forEach(id => $("#" + id).classList.toggle("hi-t", lang === "hi"));
+  $("#sPlace").setAttribute("letter-spacing", lang === "hi" ? "1" : "4.2");
+  $("#sPlace").setAttribute("font-family", lang === "hi" ? "Gotu, sans-serif" : "Hanken Grotesk, sans-serif");
+  document.querySelectorAll("#lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
+  renderCards(); runKick();
+  app.scrollTop = y;
+}
+document.querySelectorAll("#lang button").forEach(b => b.addEventListener("click", e => {
+  e.stopPropagation();
+  lang = b.dataset.l; localStorage.setItem("maison-lang", lang); applyLang();
+}));
+
+/* ---------- the monogram: place it, and find the deepest point of the cut to fly into ---------- */
+let target = null;
+async function placeMonogram() {
+  try { await document.fonts.load('500 210px "Newsreader"'); } catch (e) {}
+  const [a, b] = DATA.initials;
+  $("#tM").textContent = a; $("#tV").textContent = b;
+  const c = document.createElement("canvas"), S = 2;
+  c.width = 390 * S; c.height = 844 * S;
+  const x = c.getContext("2d");
+  x.scale(S, S);
+  x.font = '500 210px "Newsreader", Georgia, serif';
+  const wA = x.measureText(a).width, wB = x.measureText(b).width;
+  const lap = 210 * .2, total = wA + wB - lap;
+  const xA = 195 - total / 2, xB = xA + wA - lap, base = 470;
+  $("#tM").setAttribute("x", xA); $("#tM").setAttribute("y", base);
+  $("#tV").setAttribute("x", xB); $("#tV").setAttribute("y", base);
+  x.fillText(a, xA, base); x.fillText(b, xB, base);
+  // distance transform over the glyphs: the pixel furthest from any edge is where the cut is widest
+  const x0 = Math.floor((xA - 10) * S), x1 = Math.ceil((xB + wB + 10) * S), y0 = Math.floor((base - 200) * S), y1 = Math.ceil((base + 30) * S);
+  const w = x1 - x0, h = y1 - y0;
+  const px = x.getImageData(x0, y0, w, h).data;
+  const D = new Float32Array(w * h), INF = 1e9;
+  for (let i = 0; i < w * h; i++) D[i] = px[i * 4 + 3] > 127 ? INF : 0;
+  for (let y = 0; y < h; y++) for (let x2 = 0; x2 < w; x2++) {
+    const i = y * w + x2; if (!D[i]) continue;
+    let v = D[i];
+    if (x2 > 0) v = Math.min(v, D[i - 1] + 1);
+    if (y > 0) { v = Math.min(v, D[i - w] + 1); if (x2 > 0) v = Math.min(v, D[i - w - 1] + 1.414); if (x2 < w - 1) v = Math.min(v, D[i - w + 1] + 1.414); }
+    D[i] = v;
+  }
+  let best = 0, bi = 0;
+  for (let y = h - 1; y >= 0; y--) for (let x2 = w - 1; x2 >= 0; x2--) {
+    const i = y * w + x2; if (!D[i]) continue;
+    let v = D[i];
+    if (x2 < w - 1) v = Math.min(v, D[i + 1] + 1);
+    if (y < h - 1) { v = Math.min(v, D[i + w] + 1); if (x2 < w - 1) v = Math.min(v, D[i + w + 1] + 1.414); if (x2 > 0) v = Math.min(v, D[i + w - 1] + 1.414); }
+    D[i] = v;
+    const score = v * ((x0 + x2) / S < xA + wA - lap ? 1.15 : 1);
+    if (score > best) { best = score; bi = i; }
+  }
+  target = { x: (x0 + bi % w) / S, y: (y0 + Math.floor(bi / w)) / S, r: D[bi] / S };
+}
+
+/* keep the enter mark tied to the slab, whatever the screen shape */
+const stone = $("#stone");
+function placeEnter() {
+  const svg = $("#slab"), m = svg.getScreenCTM(); if (!m || opened) return;
+  const pt = svg.createSVGPoint(); pt.x = 195; pt.y = 680;
+  const y = pt.matrixTransform(m).y - frame.getBoundingClientRect().top;
+  $("#enter").style.top = Math.min(y, frame.clientHeight - 96) + "px";
+}
+
+/* ---------- tap to enter: through the letter ---------- */
+let opened = false;
+stone.addEventListener("click", e => { if (!e.target.closest("#lang")) openStone(); });
+stone.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openStone(); } });
+async function openStone(instant) {
+  if (opened) return; opened = true;
+  if (navigator.vibrate) try { navigator.vibrate(10); } catch (_) {}
+  frame.classList.add("zooming");
+  const wrap = $("#slabWrap"), heroImg = $("#heroImg");
+  if (instant) { stone.style.display = "none"; heroImg.style.transform = "none"; showHero(); return; }
+
+  if (!REDUCED) { depth = buildDepth(); if (depth) { depth.draw(0); stone.style.background = "transparent"; } }
+  // the cut fills with light, then the light goes and the walls and the villa show through the letters
+  $("#lightUse").classList.add("lit");
+  $("#slabText").style.transition = "opacity .5s"; $("#slabText").style.opacity = 0;
+  await wait(560);
+  $("#engrave").style.opacity = 0;
+  $("#lightUse").classList.remove("lit");
+  await wait(850);
+  $("#lightUse").style.display = $("#engrave").style.display = "none";   // a filtered layer, even at opacity 0, paints dark once it is scaled up 30x
+
+  if (REDUCED || !target || !depth) {
+    stone.style.transition = "opacity 1s"; stone.style.opacity = 0;
+    heroImg.style.transition = "transform 1.4s var(--ease)"; heroImg.style.transform = "none";
+    await wait(1000); stone.style.display = "none"; showHero(); return;
+  }
+  depth.live();
+  // the camera moves forward through the cut: stone face, then the inner walls, then out into the villa
+  const T = 2900, t0 = performance.now();
+  await new Promise(done => {
+    const step = now => {
+      const u = Math.min(1, (now - t0) / T);
+      const e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      depth.draw(depth.tEnd * e);
+      if (u < 1) requestAnimationFrame(step); else done();
+    };
+    requestAnimationFrame(step);
+  });
+  stone.style.display = "none";
+  depth.el.remove(); depth = null;
+  heroImg.style.transform = "none";
+  showHero();
+}
+
+/* ---------- depth: the letters are cut right through a thick slab ----------
+   A pinhole camera looks at the slab face (distance 1). The cut's inner walls are drawn as thin stone
+   layers stacked behind the face, darker as they go in and warmer near the far end, where the light
+   from outside falls on them. The villa sits further back still. Every layer is scaled about the same
+   vanishing point, so moving the camera forward gives real parallax: the face rushes past first,
+   then the walls, and the villa grows slowly until it fills the screen. */
+let depth = null;
+const stoneImg = new Image();
+stoneImg.src = document.querySelector("#stonePat image").getAttribute("href");
+const DEPTH = { D: .075, K: 44, Z: 2.4 };
+function buildDepth() {
+  const fr = frame.getBoundingClientRect(), W = fr.width, H = fr.height;
+  const svg = $("#slab"), m = svg.getScreenCTM(); if (!m || !target) return null;
+  const k = Math.min(window.devicePixelRatio || 1, 1.5);
+  const mk = () => { const c = document.createElement("canvas"); c.width = Math.round(W * k); c.height = Math.round(H * k); return c; };
+  const tM = $("#tM"), tV = $("#tV");
+  const glyphs = (x, op) => {
+    x.save(); x.globalCompositeOperation = op; x.globalAlpha = 1;
+    x.setTransform(m.a * k, 0, 0, m.d * k, (m.e - fr.left) * k, (m.f - fr.top) * k);
+    x.font = '500 210px "Newsreader", Georgia, serif';
+    x.fillStyle = "#000";
+    x.fillText(tM.textContent, +tM.getAttribute("x"), +tM.getAttribute("y"));
+    x.fillText(tV.textContent, +tV.getAttribute("x"), +tV.getAttribute("y"));
+    x.restore();
+  };
+  const layer = paint => { const c = mk(), x = c.getContext("2d"); paint(x); glyphs(x, "destination-out"); return c; };
+  // the walls are plain honed stone (texture would smear), shaded by depth: the lip catches the room light,
+  // the middle of the cut is in shadow, the far end glows with the evening outside. A dozen shades, made once.
+  const SH = 12, shades = [];
+  for (let j = 0; j < SH; j++) {
+    const u = (j + .5) / SH;
+    const dark = u < .6 ? .38 + .5 * Math.sqrt(u / .6) : .88 - 1.25 * (u - .6);
+    const warm = u > .45 ? (u - .45) * .95 : 0;
+    shades.push(layer(x => {
+      x.fillStyle = "#C8B497"; x.fillRect(0, 0, W * k, H * k);
+      x.globalAlpha = dark; x.fillStyle = "#1a110a"; x.fillRect(0, 0, W * k, H * k);
+      if (warm > 0) { x.globalAlpha = warm; x.fillStyle = "#f2b46a"; x.fillRect(0, 0, W * k, H * k); }
+    }));
+  }
+  // the face itself, drawn exactly as the SVG pattern lays it out, at a higher resolution because it gets closest
+  const kF = Math.min((window.devicePixelRatio || 1) * 1.25, 2.5);
+  const face = document.createElement("canvas"); face.width = Math.round(W * kF); face.height = Math.round(H * kF);
+  { const x = face.getContext("2d"), im = $("#stonePat image");
+    x.setTransform(m.a * kF, 0, 0, m.d * kF, (m.e - fr.left) * kF, (m.f - fr.top) * kF);
+    x.fillStyle = "#CBB89D"; x.fillRect(-200, -280, 790, 1404);
+    if (stoneImg.complete && stoneImg.naturalWidth) {
+      const r = Math.max(790 / stoneImg.naturalWidth, 1404 / stoneImg.naturalHeight), w = stoneImg.naturalWidth * r, h = stoneImg.naturalHeight * r;
+      x.drawImage(stoneImg, -200 + (790 - w) / 2, -280 + (1404 - h) / 2, w, h);
+    }
+    x.globalCompositeOperation = "destination-out"; x.fillStyle = "#000";
+    x.font = '500 210px "Newsreader", Georgia, serif';
+    x.fillText(tM.textContent, +tM.getAttribute("x"), +tM.getAttribute("y"));
+    x.fillText(tV.textContent, +tV.getAttribute("x"), +tV.getAttribute("y"));
+  }
+
+  // where the camera aims, and the box around the letters (frame px)
+  const sp = svg.createSVGPoint(); sp.x = target.x; sp.y = target.y;
+  const v = sp.matrixTransform(m), ox = v.x - fr.left, oy = v.y - fr.top;
+  const bb = $("#mono").getBBox(), bx0 = bb.x * m.a + m.e - fr.left, by0 = bb.y * m.d + m.f - fr.top;
+  const bx1 = bx0 + bb.width * m.a, by1 = by0 + bb.height * m.d;
+  const rad = target.r * m.a * .82;
+  const far = Math.max(Math.hypot(ox, oy), Math.hypot(W - ox, oy), Math.hypot(ox, H - oy), Math.hypot(W - ox, H - oy));
+  const sMax = far / rad * 1.1;
+  const { D, K, Z } = DEPTH;
+  const tEnd = 1 + D - 1 / sMax;
+
+  const c = mk(); c.id = "depth"; stone.insertBefore(c, stone.firstChild);
+  const x = c.getContext("2d");
+  const wrap = $("#slabWrap"), heroImg = $("#heroImg"), hr = $("#hero").getBoundingClientRect();
+  heroImg.style.transition = "none";
+  heroImg.style.transformOrigin = `${ox - (hr.left - fr.left)}px ${oy - (hr.top - fr.top)}px`;
+  const heroAt = t => (1 + Z - tEnd) / (1 + Z - t);
+  // keep the house itself behind the letter on the way in, then let it settle into its own framing
+  const hx = hr.left - fr.left, hy = hr.top - fr.top;
+  const px = hx + hr.width * .44, py = hy + hr.height * .68;
+
+  function draw(t) {
+    const sf = 1 / (1 - t);
+    const hs = heroAt(t), p = Math.min(1, Math.max(0, t / tEnd)), q = 1 - p * p * (3 - 2 * p);
+    heroImg.style.transform = `translate(${(ox - px) * hs * q}px, ${(oy - py) * hs * q}px) scale(${hs})`;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height);
+    x.save();
+    if (sf > 0 && sf < sMax) {     // only the part seen through the face needs painting
+      x.beginPath();
+      x.rect((ox + (bx0 - ox) * sf - 2) * k, (oy + (by0 - oy) * sf - 2) * k, ((bx1 - bx0) * sf + 4) * k, ((by1 - by0) * sf + 4) * k);
+      x.clip();
+    }
+    for (let i = K - 1; i >= 0; i--) {
+      const z = D * (i + 1) / K, s = 1 / (1 + z - t);
+      if (s <= 0 || s > sMax) continue;          // already behind the camera, or its opening fills the screen
+      x.setTransform(s, 0, 0, s, (ox - ox * s) * k, (oy - oy * s) * k);
+      x.drawImage(shades[Math.min(SH - 1, Math.floor(i / K * SH))], 0, 0);
+    }
+    x.restore();
+    if (sf > 0 && sf < sMax) {     // the face on top
+      x.globalAlpha = 1;
+      x.setTransform(sf * k / kF, 0, 0, sf * k / kF, (ox - ox * sf) * k, (oy - oy * sf) * k);
+      x.drawImage(face, 0, 0);
+    }
+  }
+  return { el: c, draw, tEnd, live() { wrap.style.visibility = "hidden"; } };
+}
+
+function showHero() {
+  frame.classList.remove("locked", "zooming");
+  document.documentElement.classList.remove("pre");
+  $("#names").classList.add("in");
+  measure();
+}
+
+function restart() {
+  app.scrollTo({ top: 0 });
+  frame.classList.add("locked"); document.documentElement.classList.add("pre");
+  opened = false;
+  $("#names").classList.remove("in");
+  const wrap = $("#slabWrap"), heroImg = $("#heroImg");
+  wrap.style.transition = "none"; wrap.style.transform = "";
+  heroImg.style.transition = "none"; heroImg.style.transform = "";
+  stone.style.display = ""; stone.style.opacity = 1; stone.style.transition = ""; stone.style.background = "";
+  wrap.style.visibility = ""; $("#lightUse").style.display = $("#engrave").style.display = ""; if (depth) { depth.el.remove(); depth = null; }
+  $("#engrave").style.opacity = 1; $("#slabText").style.opacity = 1;
+  placeEnter();
+}
+
+/* ---------- start ---------- */
+document.documentElement.classList.add("pre");
+applyLang();
+placeMonogram().then(() => {
+  placeEnter();
+  if (Q.has("og")) { document.documentElement.classList.add("og"); openStone(true); }
+  else if (Q.has("open") || Q.has("at")) openStone(true);
+  if (Q.has("at")) requestAnimationFrame(() => { app.style.scrollBehavior = "auto"; app.scrollTop = G.base + (+Q.get("at") - 1) * G.step; onScroll(); });
+  if (Q.has("demo")) runDemo();
+});
+
+/* ?demo: taps the stone, flies through the letter and scrolls every card, for screen-recording a reel */
+async function runDemo() {
+  await wait(2200);
+  openStone();
+  await wait(6800);
+  for (let i = 0; i < N; i++) {
+    goTo(i);
+    await wait(i === 6 ? 1800 : 3200);
+    if (DATA.cards[i].kind === "gallery") {
+      const s = deck.querySelector(".strip");
+      for (let k = 1; k < DATA.gallery.length; k++) { s.scrollTo({ left: k * (s.firstElementChild.offsetWidth + 12), behavior: "smooth" }); await wait(1500); }
+    }
+  }
+}
+</script>
+</body>
+</html>
